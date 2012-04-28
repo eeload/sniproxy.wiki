@@ -4,7 +4,7 @@ Fairly detailed logging is done to syslog to the daemon facility at the debug le
 
 For further troubleshooting strace and tcpdump are very useful. To troubleshoot a standard configuration proxying incomming HTTPS connections to backend servers also on port 443, I would recommend:
 
-    tcpdump -n -p -s0 -w https_traffic.pcap tcp dst port 443 &
-    strace -o sni_proxy.trace ./sni_proxy -f -c /path/to/config.cfg
+    # tcpdump -n -p -s0 -w https_traffic.pcap tcp dst port 443 &
+    # strace -o sni_proxy.trace ./sni_proxy -f -c /path/to/config.cfg
 
 Just long enough to reproduce the issue, then you can correlate the initial packets of each TCP session and identify the socket file descriptor for that connection and filter the packet capture and strace output to just the affected connection.
