@@ -7,9 +7,9 @@ error_log {
 }
 ```
 
-`killall -USR1 sni_proxy` will cause a `/tmp/sni-proxy-connections-*` file to be written listing the current connection states.
+`killall -USR1 sniproxy` will cause a `/tmp/sni-proxy-connections-*` file to be written listing the current connection states.
 
-For further troubleshooting strace and tcpdump are very useful. To troubleshoot a standard configuration proxying incomming HTTPS connections to backend servers also on port 443, I would recommend:
+For further troubleshooting strace and tcpdump are very useful. To troubleshoot a standard configuration proxying incoming HTTPS connections to backend servers also on port 443, I would recommend:
 
     # tcpdump -n -p -s0 -w https_traffic.pcap tcp dst port 443 &
     # strace -o sni_proxy.trace ./sni_proxy -f -c /path/to/config.cfg
