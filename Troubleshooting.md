@@ -7,6 +7,8 @@ error_log {
 }
 ```
 
+Enable bad request logging. Add `bad_requests log` to your listener configuration stanza.
+
 `killall -USR1 sniproxy` will cause a `/tmp/sni-proxy-connections-*` file to be written listing the current connection states.
 
 For further troubleshooting strace and tcpdump are very useful. To troubleshoot a standard configuration proxying incoming HTTPS connections to backend servers also on port 443, I would recommend:
