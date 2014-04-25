@@ -17,3 +17,10 @@ For further troubleshooting strace and tcpdump are very useful. To troubleshoot 
     # strace -o sni_proxy.trace ./sni_proxy -f -c /path/to/config.cfg
 
 Just long enough to reproduce the issue, then you can correlate the initial packets of each TCP session and identify the socket file descriptor for that connection and filter the packet capture and strace output to just the affected connection.
+
+Core dump and backtraces are also useful. If you are running SNIProxy as a daemon it will change its working directory to / and drop privileges, so it will not be able to write a core dump to the standard location. Adjusting ulimits to enable core dumps, and configuring the system to dump them to /tmp will allow SNIProxy to write a core dump as a daemon:
+```
+ulimit -c unlimited
+echo /tmp/core.%e.%u.%p > /proc/sys/kernel/core_pattern
+```
+Note this will interfere with apport or other crash reporting software on your system. Once you have a core dump, you can examine it with gdb.
